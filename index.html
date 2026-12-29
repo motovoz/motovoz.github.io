@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="uk"><head>
+		<!-- Google tag (gtag.js) -->
+		<script async="" src="https://www.googletagmanager.com/gtag/js?id=AW-950673544"></script>
+		<script>
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag('js', new Date());
+			gtag('config', 'AW-950673544');
+		</script>
+		<script>
+			// A telephone click is a conversion, not proof of a completed call.
+			function gtag_report_conversion(url) {
+				var completed = false;
+				var fallback;
+				var callback = function () {
+					if (completed) return;
+					completed = true;
+					window.clearTimeout(fallback);
+					if (typeof url !== 'undefined') window.location.href = url;
+				};
+				// Keep calling usable even when the external tag is blocked or offline.
+				fallback = window.setTimeout(callback, 1500);
+				try {
+					gtag('event', 'conversion', {
+						'send_to': 'AW-950673544/dqCtCLP6ka4dEIjBqMUD',
+						'value': 1.0,
+						'currency': 'UAH',
+						'event_callback': callback,
+						'event_timeout': 1200
+					});
+				} catch (error) {
+					callback();
+				}
+				return false;
+			}
+			// Delegation covers all React-rendered call links, including mobile CTAs.
+			// Register once outside React so rerenders cannot duplicate conversions.
+			document.addEventListener('click', function (event) {
+				if (event.defaultPrevented || event.button !== 0) return;
+				if (!(event.target instanceof Element)) return;
+				var link = event.target.closest('a[href="tel:+380936120907"]');
+				if (!link) return;
+				event.preventDefault();
+				gtag_report_conversion(link.getAttribute('href'));
+			});
+		</script>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=motovoz-2">
+		<link rel="alternate icon" href="/favicon.ico?v=motovoz-2">
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+		<link rel="stylesheet" href="/fonts/fonts.css">
+		<meta name="theme-color" content="#111214">
+		<meta name="description" content="Motovoz — мотоевакуація та перевезення мотоциклів, квадроциклів і техніки автовозом Україною. 4 фургони та автовоз. Телефон: 093 612 09 07.">
+		<meta property="og:title" content="Motovoz — ваш мотоцикл. Наш маршрут.">
+		<meta property="og:description" content="Мотоевакуація, перевезення мотоциклів, ATV та автовозом Україною. Обговоріть маршрут: 093 612 09 07.">
+		<meta property="og:image" content="https://motovoz.com/images/motorcycle.webp">
+		<meta property="og:type" content="website">
+		<meta property="og:locale" content="uk_UA">
+		<title>Motovoz — мотоевакуація та перевезення Україною</title>
+		<script type="module" crossorigin="" src="/assets/index-NJlqj06u.js"></script>
+		<link rel="stylesheet" crossorigin="" href="/assets/index-B9hN0iKF.css">
+	</head>
+	<body>
+		<div id="root"></div>
+	
+
+</body></html>
